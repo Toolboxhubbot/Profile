@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="word — Luau developer, creator and builder.">
+<title>word — developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:rgba(18,17,25,.78);--line:rgba(255,255,255,.105);--text:#f6f3fb;--muted:#9995a8;--purple:#a78bfa;--pink:#e879f9;--green:#8ee6b1;--shadow:0 24px 90px #0009}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:25px}html{background:var(--bg)}body{margin:0;min-height:100vh;background:transparent;color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-25%;z-index:-3;background:radial-gradient(ellipse at 20% 10%,#6d28d944,transparent 35%),radial-gradient(ellipse at 82% 35%,#c026d32a,transparent 34%),radial-gradient(ellipse at 50% 100%,#4338ca24,transparent 38%);pointer-events:none}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.16;background-image:linear-gradient(#fff08 1px,transparent 1px),linear-gradient(90deg,#fff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 90%)}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.wrap{width:min(1000px,calc(100% - 34px));margin:auto}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:-1px;font-size:19px}.brand span{color:var(--purple)}
+.nav{display:flex;gap:24px;font:10px 'DM Mono',monospace;letter-spacing:1.1px;color:#b8b4c4}.nav a{transition:color .2s}.nav a:hover{color:white}
+.presence{display:flex;align-items:center;gap:8px;color:#bdb9c8;font:10px 'DM Mono',monospace}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.45;box-shadow:0 0 3px var(--green)}}
+main{padding:65px 0 55px}.profile{position:relative;max-width:740px;margin:auto;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(145deg,rgba(29,23,43,.91),rgba(13,13,19,.94));box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.cover{height:178px;position:relative;overflow:hidden;background:linear-gradient(115deg,#20133d,#46236d 48%,#17112a)}
+.cover:before,.cover:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);border:1px solid #ffffff25}
+.cover:before{width:340px;height:340px;right:7%;top:-235px;box-shadow:0 0 90px #b06aff55,inset 0 0 70px #b06aff22}
+.cover:after{width:240px;height:240px;right:20%;top:-180px;box-shadow:0 0 80px #e879f955}
+.cover-grid{position:absolute;inset:0;opacity:.22;background:linear-gradient(transparent 97%,#fff 100%),linear-gradient(90deg,transparent 97%,#fff 100%);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000)}
+.profile-body{padding:0 34px 30px}.identity-row{display:flex;align-items:end;justify-content:space-between;margin-top:-48px;position:relative;gap:16px}
+.avatar{width:96px;height:96px;border:5px solid #171321;border-radius:25px;background:linear-gradient(135deg,#8b5cf6,#d946ef);display:grid;place-items:center;font-size:39px;font-weight:800;box-shadow:0 12px 40px #0008}
+.copy-btn{border:1px solid var(--line);background:#ffffff0b;border-radius:9px;padding:9px 12px;font:10px 'DM Mono',monospace;cursor:pointer;transition:.2s}.copy-btn:hover{border-color:#b69aff88;background:#a78bfa18}
+h1{font-size:35px;letter-spacing:-1.8px;margin:18px 0 4px}.handle{font:11px 'DM Mono',monospace;color:var(--muted)}
+.role{display:inline-flex;align-items:center;gap:7px;margin-top:17px;padding:7px 10px;border:1px solid #a78bfa44;background:#a78bfa12;border-radius:30px;color:#d6c8ff;font:9px 'DM Mono',monospace;letter-spacing:.7px}
+.bio{max-width:560px;color:#c1bdcc;font-size:13px;line-height:1.9;margin:16px 0 20px}.bio strong{color:#fff}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.link{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:#ffffff08;padding:13px 14px;border-radius:11px;transition:transform .2s,border-color .2s,background .2s}
+.link:hover{transform:translateY(-2px);border-color:#b69aff88;background:#a78bfa12}.link-main{display:flex;align-items:center;gap:11px}.link-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#a78bfa18;color:#d5c4ff;font-size:14px}.link-label{font-size:11px;font-weight:700}.link-hint{font:9px 'DM Mono',monospace;color:var(--muted);margin-top:3px}.arrow{color:#777184;font-size:14px}
+.content{max-width:740px;margin:18px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:21px;backdrop-filter:blur(12px)}
+.panel h2{font-size:13px;margin:0 0 16px;letter-spacing:-.2px}.eyebrow{font:9px 'DM Mono',monospace;color:#aaa4b9;letter-spacing:1.5px;margin-bottom:8px}
+.about{color:#aaa6b6;font-size:11px;line-height:1.9;margin:0}
+.stack{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:#ffffff08;padding:8px 10px;border-radius:8px;font:10px 'DM Mono',monospace;color:#d6d1e0}
+.project{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.project:first-of-type{border-top:0;padding-top:0}.project b{font-size:11px}.project small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.project-tag{font:9px 'DM Mono',monospace;color:#cbbaff;border:1px solid #a78bfa44;padding:5px 7px;border-radius:6px}
+.footer{max-width:740px;margin:20px auto 0;display:flex;justify-content:space-between;gap:12px;color:#777384;font:9px 'DM Mono',monospace}.clock{color:#aaa5b6}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#201a2d;border:1px solid #a78bfa66;color:#eee8ff;padding:11px 16px;border-radius:10px;font:11px 'DM Mono',monospace;box-shadow:var(--shadow);transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{animation:rise .7s both}.reveal.delay{animation-delay:.12s}.reveal.delay2{animation-delay:.22s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.nav{gap:13px;font-size:9px}.presence{display:none}.topbar{height:62px}main{padding:35px 0}.cover{height:135px}.profile-body{padding:0 20px 23px}.avatar{width:82px;height:82px;border-radius:21px;font-size:32px}.identity-row{margin-top:-41px}h1{font-size:30px}.content{grid-template-columns:1fr}.footer{font-size:8px}}
+@media(max-width:390px){.nav{gap:9px}.nav a{font-size:8px}.links{grid-template-columns:1fr}.copy-btn{padding:8px}.profile-body{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.music-panel{max-width:740px;margin:16px auto 0;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:21px;backdrop-filter:blur(12px);box-shadow:0 16px 55px #0005}
+.music-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.music-title{display:flex;align-items:center;gap:10px}.music-art{width:37px;height:37px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#1ed760,#087a39);color:#061b0d;font-size:18px}
+.music-name{font-size:12px;font-weight:800}.music-sub{font:9px 'DM Mono',monospace;color:var(--muted);margin-top:4px}
+.spotify-label{font:9px 'DM Mono',monospace;color:#9be8b5;letter-spacing:.8px}
+.spotify-frame{display:block;width:100%;height:152px;border:0;border-radius:12px;background:#121212}
+@media(max-width:650px){.music-panel{padding:16px}.spotify-frame{height:152px}}
+
+
+.background-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.42;pointer-events:none}
+.video-shade{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,6,12,.58),rgba(7,6,12,.78) 55%,rgba(7,6,12,.9));pointer-events:none}
+.wrap{position:relative;z-index:1}
+.profile{background:rgba(13,11,19,.78)}
+.cover{background:linear-gradient(110deg,rgba(13,9,22,.34),rgba(67,35,109,.22),rgba(12,9,20,.42))}
+.cover-caption{position:absolute;right:20px;bottom:17px;color:#ffffffb5;font:9px 'DM Mono',monospace;letter-spacing:1.5px;text-shadow:0 2px 12px #000}
+.avatar{object-fit:cover;object-position:center;width:96px;height:96px;padding:0;display:block;border-radius:25px;background:#171321}
+.music-toggle{display:flex;align-items:center;gap:8px;border:1px solid #a78bfa66;background:#a78bfa18;border-radius:9px;padding:10px 13px;color:#eee7ff;font:10px 'DM Mono',monospace;letter-spacing:.6px;cursor:pointer;transition:.2s}
+.music-toggle:hover{background:#a78bfa30;border-color:#c4aaff}
+.music-toggle-icon{font-size:14px;line-height:1}
+.spotify-player{width:100%;min-height:80px;overflow:hidden;border-radius:12px;background:#121212}
+.music-note{margin:10px 2px 0;color:#9d98aa;font:9px 'DM Mono',monospace;line-height:1.6}
+@media(max-width:650px){.avatar{width:82px;height:82px;border-radius:21px}.music-panel{padding:16px}}
+
+</style>
+</head>
+<body>
+<video class="background-video" id="backgroundVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+  <source src="luau-banner.mp4" type="video/mp4">
+</video>
+<div class="video-shade" aria-hidden="true"></div>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="#" aria-label="word home">word<span>.</span></a>
+<nav class="nav" aria-label="Main navigation"><a href="#about">ABOUT</a><a href="#stack">STACK</a><a href="#projects">PROJECTS</a><a href="#music">MUSIC</a></nav>
+<div class="presence"><span class="dot"></span><span>AVAILABLE TO BUILD</span></div>
+</header>
+<main>
+<section class="profile reveal" aria-labelledby="profile-name">
+<div class="cover"><div class="cover-grid"></div><span class="cover-caption">LUAU / CREATIVE DEVELOPMENT</span></div>
+<div class="profile-body">
+<div class="identity-row">
+<img class="avatar" src="IMG_2459.jpeg" alt="word profile picture">
+<button class="copy-btn" id="copyHandle" type="button" aria-label="Copy username">COPY @WORD ↗</button>
+</div>
+<h1 id="profile-name">word<span style="color:var(--purple)">.</span></h1>
+<div class="handle">@word · Developer</div>
+<div class="role"><span class="dot"></span> LUAU / ROBLOX DEVELOPER</div>
+<p class="bio">Building things, breaking limits, and turning ideas into working projects. Focused on <strong>Luau, scripting, and clean UI experiences.</strong></p>
+<div class="links" aria-label="Social links">
+<a class="link" href="https://github.com/Toolboxhubbot" target="_blank" rel="noopener noreferrer"><span class="link-main"><span class="link-icon">⌘</span><span><span class="link-label">GitHub</span><span class="link-hint">Code & projects</span></span></span><span class="arrow">↗</span></a>
+<a class="link" href="https://discord.com/users/914649680703545425" target="_blank" rel="noopener noreferrer"><span class="link-main"><span class="link-icon">◈</span><span><span class="link-label">Discord</span><span class="link-hint">Connect with me</span></span></span><span class="arrow">↗</span></a>
+</div>
+</div>
+</section>
+
+<section class="music-panel reveal delay" id="music" aria-label="Background music player">
+  <div class="music-head">
+    <div class="music-title">
+      <span class="music-art" aria-hidden="true">♫</span>
+      <span><span class="music-name">Now playing</span><span class="music-sub">Like That · Doja Cat, Gucci Mane</span></span>
+    </div>
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Pause background music" aria-pressed="true">
+      <span class="music-toggle-icon" id="musicToggleIcon">Ⅱ</span>
+      <span id="musicToggleText">PAUSE</span>
+    </button>
+  </div>
+  <div class="spotify-player" id="spotifyPlayer" aria-label="Spotify player"></div>
+  <p class="music-note" id="musicNote">Trying to start in the background. If your browser blocks autoplay, press play once.</p>
+</section>
+
+<div class="content">
+<section class="panel reveal delay" id="about">
+<div class="eyebrow">01 / ABOUT</div><h2>A little about me</h2>
+<p class="about">I'm <strong style="color:#eee">word</strong>, a developer interested in scripting, interface design, and experimenting with new ideas. I enjoy making tools that feel smooth, look polished, and do what they're meant to do.</p>
+</section>
+<section class="panel reveal delay" id="stack">
+<div class="eyebrow">02 / TOOLKIT</div><h2>Tech stack</h2>
+<div class="stack"><span class="chip">Luau</span><span class="chip">Lua</span><span class="chip">JavaScript</span><span class="chip">C++</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Python</span></div>
+</section>
+<section class="panel reveal delay2" id="projects" style="grid-column:1/-1">
+<div class="eyebrow">03 / SELECTED WORK</div><h2>Projects & interests</h2>
+<div class="project"><div><b>Roblox scripting</b><small>Luau systems, gameplay tools and UI</small></div><span class="project-tag">LUAU</span></div>
+<div class="project"><div><b>Interface design</b><small>Dark themes, responsive layouts and interaction</small></div><span class="project-tag">UI / UX</span></div>
+<div class="project"><div><b>Learning & experiments</b><small>Exploring languages and building new ideas</small></div><span class="project-tag">DEV</span></div>
+</section>
+</div>
+<footer class="footer"><span>© <span id="year"></span> WORD. MADE WITH INTENTION.</span><span class="clock" id="clock">LOCAL TIME --:--:--</span></footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+<script>
+(() => {
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function notify(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+  }
+
+  document.getElementById('copyHandle').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('@word');
+      notify('Copied @word to clipboard');
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = '@word';
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand('copy'); notify('Copied @word to clipboard'); }
+      catch { notify('Copy unavailable in this browser'); }
+      field.remove();
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const clock = document.getElementById('clock');
+  const updateClock = () => {
+    clock.textContent = 'LOCAL TIME ' + new Intl.DateTimeFormat(undefined, {
+      hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+    }).format(new Date());
+  };
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // The background video is muted so browsers can autoplay it.
+  const backgroundVideo = document.getElementById('backgroundVideo');
+  backgroundVideo.play().catch(() => {});
+
+  // Spotify controls are exposed through Spotify's official IFrame API.
+  const toggle = document.getElementById('musicToggle');
+  const toggleText = document.getElementById('musicToggleText');
+  const toggleIcon = document.getElementById('musicToggleIcon');
+  const note = document.getElementById('musicNote');
+  let spotifyController = null;
+  let playing = false;
+
+  function setPlaying(value) {
+    playing = value;
+    toggleText.textContent = value ? 'PAUSE' : 'PLAY';
+    toggleIcon.textContent = value ? 'Ⅱ' : '▶';
+    toggle.setAttribute('aria-label', value ? 'Pause background music' : 'Play background music');
+    toggle.setAttribute('aria-pressed', String(value));
+  }
+
+  toggle.addEventListener('click', () => {
+    if (!spotifyController) {
+      note.textContent = 'Spotify is still loading. Try again in a moment.';
+      return;
+    }
+    if (playing) {
+      spotifyController.pause();
+      setPlaying(false);
+    } else {
+      spotifyController.play();
+      setPlaying(true);
+      note.textContent = 'Music is playing.';
+    }
+  });
+
+  window.onSpotifyIframeApiReady = (IFrameAPI) => {
+    const element = document.getElementById('spotifyPlayer');
+    const options = {
+      width: '100%',
+      height: 80,
+      uri: 'spotify:track:4EivmOT13NMpNSfTKn9p4s'
+    };
+    IFrameAPI.createController(element, options, (controller) => {
+      spotifyController = controller;
+      // Attempt autoplay; browsers may require the visitor to press Play.
+      controller.play();
+      setPlaying(true);
+      note.textContent = 'Attempting background playback. If blocked, tap PLAY.';
+      controller.addListener('playback_update', (event) => {
+        if (event && event.data && typeof event.data.isPaused === 'boolean') {
+          setPlaying(!event.data.isPaused);
+        }
+      });
+    });
+  };
+
+  const api = document.createElement('script');
+  api.src = 'https://open.spotify.com/embed/iframe-api/v1';
+  api.async = true;
+  document.head.appendChild(api);
+})();
+</script>
+</body>
+</html>
