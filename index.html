@@ -139,9 +139,31 @@ body{background:radial-gradient(ellipse at 18% 4%,#777b8417,transparent 38%),rad
 .owner-note{color:#858b94;font:9px 'DM Mono',monospace;letter-spacing:1px}
 @media(max-width:600px){.owner-panel{padding:19px!important}.owner-note{font-size:8px}}
 
+
+/* Extra interaction polish: scroll progress, pointer glow, and quick return */
+.scroll-progress{position:fixed;z-index:10001;top:0;left:0;width:100%;height:2px;background:#ffffff0b;pointer-events:none}
+.scroll-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#777d86,#f0f2f5);box-shadow:0 0 12px #dfe3ea77;transition:width .08s linear}
+.pointer-aura{position:fixed;z-index:0;left:0;top:0;width:260px;height:260px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%);background:radial-gradient(circle,#ffffff0c 0%,#ffffff05 35%,transparent 70%);transition:opacity .3s;mix-blend-mode:screen}
+@media(hover:hover) and (pointer:fine){body:hover .pointer-aura{opacity:1}}
+.back-top{position:fixed;z-index:9000;right:22px;bottom:22px;width:44px;height:44px;border:1px solid #d6dbe344;border-radius:14px;background:#17191deF;color:#f3f4f6;font-size:22px;cursor:pointer;box-shadow:0 10px 35px #0008;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,border-color .25s,background .25s}
+.back-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.back-top:hover{border-color:#e5e8edaa;background:#2a2d33;transform:translateY(-3px)}
+.profile-views{transition:color .25s,transform .25s}
+.profile-views:hover{color:#fff;transform:translateY(-1px)}
+.profile-views.views-loaded svg{filter:drop-shadow(0 0 5px #dce1e966)}
+.nav a{position:relative;padding:8px 0}
+.nav a:after{content:"";position:absolute;left:0;right:100%;bottom:1px;height:1px;background:#e4e7ec;transition:right .25s ease}
+.nav a:hover:after,.nav a.nav-active:after{right:0}
+.nav a.nav-active{color:#fff}
+.link:active,.owner-cta:active,.copy-btn:active,.music-toggle:active,.chip:active{transform:scale(.975)}
+@media(max-width:700px){.back-top{right:13px;bottom:13px;width:40px;height:40px;border-radius:12px}.pointer-aura{display:none}}
+@media(prefers-reduced-motion:reduce){.pointer-aura{display:none}.back-top,.scroll-progress span{transition:none}}
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+<div class="pointer-aura" id="pointerAura" aria-hidden="true"></div>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <div class="enter-gate" id="enterGate" role="button" tabindex="0" aria-label="Click to enter website">
   <div class="enter-inner">
     <div class="enter-wordmark">word<span>.</span></div>
@@ -189,33 +211,38 @@ body{background:radial-gradient(ellipse at 18% 4%,#777b8417,transparent 38%),rad
 <script>
 (() => {
 
- // Shared real page-view counter. One counted visit per browser tab session.
- // CounterAPI stores the total remotely, so visitors share the same number.
+ // Shared page-view counter. CounterAPI's documented JSONP endpoint avoids
+ // browser CORS restrictions and needs no account, key, or setup.
+ // Every successful page load is one real recorded page view.
  const viewCount=document.getElementById('viewCount');
- const viewCounterUrl='https://counterapi.com/api/awh.filho.wtf/view/word-profile-main';
- async function recordPageView(){
-   if(!viewCount)return;
+ if(viewCount){
    viewCount.textContent='…';
-   viewCount.parentElement.title='Loading recorded website views';
-   try{
-     let alreadyCounted=false;
-     try{alreadyCounted=sessionStorage.getItem('applewareProfileViewCounted')==='1';}catch(e){}
-     const url=alreadyCounted?viewCounterUrl+'?readOnly=true':viewCounterUrl;
-     const response=await fetch(url,{method:'GET',mode:'cors',cache:'no-store',headers:{'Accept':'application/json'}});
-     if(!response.ok)throw new Error('Counter service returned '+response.status);
-     const data=await response.json();
-     const value=Number(data.value);
-     if(!Number.isFinite(value)||value<0)throw new Error('Invalid counter response');
-     viewCount.textContent=value.toLocaleString();
-     viewCount.parentElement.title=value.toLocaleString()+' recorded website views';
-     if(!alreadyCounted){try{sessionStorage.setItem('applewareProfileViewCounted','1');}catch(e){}}
-   }catch(error){
+   viewCount.parentElement.title='Connecting to the shared view counter';
+   let counterFinished=false;
+   window.applewareProfileCounterCallback=function(data){
+     if(counterFinished)return;
+     counterFinished=true;
+     const value=Number(data&&data.value);
+     if(Number.isFinite(value)&&value>=0){
+       viewCount.textContent=value.toLocaleString();
+       viewCount.parentElement.title=value.toLocaleString()+' recorded page views';
+       viewCount.parentElement.classList.add('views-loaded');
+     }else{
+       viewCount.textContent='—';
+       viewCount.parentElement.title='The counter returned an invalid response';
+     }
+   };
+   const counterScript=document.createElement('script');
+   counterScript.src='https://counterapi.com/api/appleware-word-profile-2026/view/main?callback=applewareProfileCounterCallback&_='+Date.now();
+   counterScript.async=true;
+   counterScript.onerror=function(){
+     if(counterFinished)return;
+     counterFinished=true;
      viewCount.textContent='—';
-     viewCount.parentElement.title='Live view count unavailable right now';
-     console.warn('AppleWare view counter unavailable:',error);
-   }
+     viewCount.parentElement.title='View counter temporarily unavailable';
+   };
+   document.head.appendChild(counterScript);
  }
- recordPageView();
  const toast=document.getElementById('toast');let toastTimer;
  function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
  document.getElementById('copyHandle').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('@word');notify('Copied @word to clipboard')}catch{const field=document.createElement('textarea');field.value='@word';field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();try{document.execCommand('copy');notify('Copied @word to clipboard')}catch{notify('Copy unavailable in this browser')}field.remove()}});
@@ -340,6 +367,34 @@ body{background:radial-gradient(ellipse at 18% 4%,#777b8417,transparent 38%),rad
      navigator.mediaSession.setActionHandler('play',()=>{if(ytPlayer&&playerReady)ytPlayer.playVideo()});
      navigator.mediaSession.setActionHandler('pause',()=>{if(ytPlayer&&playerReady)ytPlayer.pauseVideo()});
    }catch(e){}
+ }
+
+ // Scroll progress, active navigation, pointer spotlight, and back-to-top.
+ const progressBar=document.getElementById('scrollProgress');
+ const backTop=document.getElementById('backTop');
+ const pointerAura=document.getElementById('pointerAura');
+ const navLinks=[...document.querySelectorAll('.nav a[href^="#"]')];
+ const updateScrollUI=()=>{
+   const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+   const progress=Math.min(100,Math.max(0,window.scrollY/maxScroll*100));
+   if(progressBar)progressBar.style.width=progress+'%';
+   if(backTop)backTop.classList.toggle('visible',window.scrollY>420);
+   let current='';
+   for(const link of navLinks){
+     const section=document.querySelector(link.getAttribute('href'));
+     if(section&&section.getBoundingClientRect().top<window.innerHeight*.42)current=link.getAttribute('href');
+   }
+   navLinks.forEach(link=>link.classList.toggle('nav-active',link.getAttribute('href')===current));
+ };
+ window.addEventListener('scroll',updateScrollUI,{passive:true});
+ window.addEventListener('resize',updateScrollUI,{passive:true});
+ updateScrollUI();
+ if(backTop)backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+ if(pointerAura&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+   window.addEventListener('pointermove',event=>{
+     pointerAura.style.left=event.clientX+'px';
+     pointerAura.style.top=event.clientY+'px';
+   },{passive:true});
  }
 
  // Reveal panels as they enter view.
